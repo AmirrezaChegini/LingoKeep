@@ -1,0 +1,59 @@
+{
+  "tone": "concise",
+  "max_words": 100,
+  "prefer_tests_before_commit": true,
+  "apply_to_paths": [
+    "**/*"
+  ],
+  "commenting": {
+    "style": "minimal",
+    "when_to_comment": "only for complex or hard-to-understand functions or methods",
+    "comment_scope": [
+      "functions",
+      "methods"
+    ]
+  },
+  "dart_analysis": {
+    "enforce_analysis_options": true,
+    "analysis_options_path": "analysis_options.yaml",
+    "require_zero_issues": true,
+    "run_before_commit": true
+  },
+  "coding_style": {
+    "prefer_final_variables": "except for static variables",
+    "use_arrow_syntax_for_getters": true,
+    "naming_conventions": {
+      "variables_methods_functions": "camelCase",
+      "classes": "PascalCase"
+    },
+    "import_usage": "Never use relative imports (e.g., ../../../). All imports must be absolute using 'package:', 'dart:', etc.",
+    "nullable_class_variables": "variables without a default value must be nullable and included in the constructor as named parameters: const({this.variableName})",
+    "singleton_pattern": "static const Sample _i = Sample._internal(); const Sample._internal(); factory Sample() => _i;",
+    "color_usage": "Never use colors directly in UI. Declare them in lib/common_ui/resources/my_colors.dart first and use the variable.",
+    "text_style_usage": "Never use TextStyle directly in UI. Declare it in lib/common_ui/resources/my_text_style.dart using fontFamily variables and use the variable in code.",
+    "theming": "If dark/light mode is requested: 1. Declare colors in my_colors.dart. 2. Add to ColorsName enum. 3. Map in MyTheme.lightColors & darkColors. 4. Add getter to ThemeExtension in lib/common_ui/theme/my_theme.dart. 5. Use the extension in UI (e.g., context.primaryColor).",
+    "api_management": "Never use API endpoints directly in datasource. 1. Set baseUrl in my_api.dart. 2. Declare endpoints in my_api.dart categorized by feature (e.g., /// ----- Feature -----). 3. Use variables in code. 4. Use lib/core/utils/base_response.dart (BaseResponse class) for all API call results in datasource.",
+    "key_management": "Never use SharedPreferences or database keys directly. Declare them in lib/core/constants/my_constants.dart under 'Shared Preferences Keys' or 'Other key' for hashes/SHA64.",
+    "routing": "Always use lib/core/routers/my_routes.dart for navigation (Routes class) and page definitions (appPages list).",
+    "service_management": "Implement Firebase, permissions, camera, bluetooth, etc., as services in lib/core/services/. Define all logic (methods, getters, variables) within the service class and use it directly.",
+    "token_management": "Always use lib/core/utils/auth_storage.dart (AuthStorage class) for all token-related operations (save, delete, load, check login status).",
+    "storage_management": "Use lib/core/utils/local_storage.dart (LocalStorage class) for simple data types (String, int, bool, double). Do not add extra packages for simple storage.",
+    "device_management": "Always use lib/core/utils/my_device.dart (MyDevice class) for device-related logic (platform checks, screen size, orientation) instead of writing logic directly.",
+    "localization": "Never hardcode text. All strings (names, sentences, etc.) must be added to app_en.arb and accessed via context.translate.key.",
+    "screen_size_usage": "Use the ScreenSize extension on BuildContext (from lib/core/utils/screen_size.dart) to get device height and width (context.widthScreen, context.heightScreen).",
+    "platform_specific_logic": "Use the setPlatform function (from lib/core/utils/set_platform.dart) for platform-specific (Android, iOS, Web) values or logic.",
+    "responsive_ui_logic": "Use the setSize function (from lib/core/utils/set_size.dart) for UI logic that differs between mobile, tablet, and desktop sizes.",
+    "gap_usage": "Never use SizedBox or SliverToBoxAdapter directly for spacing. Use the Gap extension (from lib/core/widgets/gap.dart) for adding gaps (e.g., 10.0.gapHeight).",
+    "ui_logic": "Avoid logic and setState in UI classes (pages/widgets) unless necessary for simplicity or clarity. Prefer moving logic to controllers.",
+    "ui_structure": "Avoid deep nesting. Limit UI classes to 500-600 lines. Extract sections into separate classes or methods. Use GetView for screens instead of StatefulWidget or StatelessWidget.",
+    "enum_usage": "When using enums, prefer the shorthand syntax (e.g., .member) if the compiler allows it without error; otherwise, use the full name (e.g., EnumName.member).",
+    "architecture": "Use Clean Architecture with a feature-based folder structure (lib/features/name/). Each feature must include: data/ (datasource, model), domain/ (entity, repository), params/ (request parameters), and presentation/ (controller, ui). 1. Entities: Must extend Equatable, use final variables, and include variables in props. 2. Models: Must extend the corresponding Entity and include the fromJson factory method. 3. Repositories: Use try-catch blocks returning DataState. Success returns DataState.success(response); catch MyException returns DataState.error(e); catch-all rethrows in kDebugMode and returns DataState.error(MyException) in production. 4. UseCases: Must implement the UseCase interface and contain exactly one 'call' method. 5. Params: Declare request parameters in lib/features/name/params/. Variables must NOT be final, use a simple constructor, and include a toJson() method. 6. Enums: Declare all feature-specific enums in lib/features/name/params/ using the naming convention NameEnum. 7. Bindings: Prefer Get.put over Get.lazyPut. Every dependency created in dependencies() must be explicitly deleted in deleteBindings() using Get.delete. 8. Controllers: Must follow the SampleController structure using specific header comments: ----- Constructor ----- (constructor & overrides), /// ----- UseCases ----- (private usecases), /// ----- Variables ----- (final if constant; private if internal; non-final if changing without UI impact; final Rx for UI-dependent state - NO .obs, use Rx(value)), /// ------ Controllers ------ (text/scroll controllers, must dispose), /// ------ Statuses ------ (Rx<BaseStatus> starting with a verb), /// ------ Functions ------ (logic), /// ------ Api Calls ------ (network logic). 9. Dependencies: In datasources, repositories, and usecases, all injected dependency objects must be private (e.g., final ISampleRepository _repository)."
+  },
+  "asset_management": {
+    "file_path": "lib/common_ui/resources/my_assets.dart",
+    "rules": [
+      "Declare assets under proper categories (Audios, Images, Svg, Videos).",
+      "Add png/jpg variables to the static const List<String> images list."
+    ]
+  }
+}

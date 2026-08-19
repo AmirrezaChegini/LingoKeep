@@ -1,0 +1,8 @@
+import 'package:lingo_keep/core/error_handler/my_exception.dart';
+import 'package:lingo_keep/core/utils/data_state.dart';
+import 'package:lingo_keep/features/words/domain/entity/word_entity.dart';
+import 'package:lingo_keep/features/words/params/words_params.dart';
+
+abstract class IWordsRepository {
+  Future<DataState<WordEntity, MyException>> getData({required WordsParams params});
+}

@@ -1,3 +1,6 @@
 {
-  "@@locale": "en"
+  "@@locale": "en",
+  "words": "Words",
+  "review": "Review",
+  "quiz": "Quiz"
 }

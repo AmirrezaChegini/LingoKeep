@@ -1,5 +1,13 @@
+import 'package:lingo_keep/features/master/presentation/binding/master_binding.dart';
+import 'package:lingo_keep/features/master/presentation/ui/master_page.dart';
+import 'package:lingo_keep/features/review/presentation/binding/review_binding.dart';
+import 'package:lingo_keep/features/review/presentation/ui/review_page.dart';
+import 'package:lingo_keep/features/quiz/presentation/binding/quiz_binding.dart';
+import 'package:lingo_keep/features/quiz/presentation/ui/quiz_page.dart';
 import 'package:lingo_keep/features/sample/presentation/binding/sample_binding.dart';
 import 'package:lingo_keep/features/sample/presentation/ui/sample_page.dart';
+import 'package:lingo_keep/features/words/presentation/binding/words_binding.dart';
+import 'package:lingo_keep/features/words/presentation/ui/words_page.dart';
 import 'package:get/get.dart';
 
 class Routes {
@@ -8,6 +16,10 @@ class Routes {
   factory Routes() => _i;
 
   static const String samplePage = '/sample_page';
+  static const String masterPage = '/';
+  static const String wordsPage = '/words_page';
+  static const String reviewPage = '/review_page';
+  static const String quizPage = '/quiz_page';
 }
 
 final List<GetPage> appPages = [
@@ -15,5 +27,31 @@ final List<GetPage> appPages = [
     name: Routes.samplePage,
     page: () => const SamplePage(),
     binding: SampleBinding(),
+  ),
+
+  GetPage(
+    name: Routes.masterPage,
+    page: () => const MasterPage(),
+    binding: MasterBinding(),
+    children: [
+      GetPage(
+        name: Routes.wordsPage,
+        page: () => const WordsPage(),
+        binding: WordsBinding(),
+        transition: Transition.fadeIn,
+      ),
+      GetPage(
+        name: Routes.reviewPage,
+        page: () => const ReviewPage(),
+        binding: ReviewBinding(),
+        transition: Transition.fadeIn,
+      ),
+      GetPage(
+        name: Routes.quizPage,
+        page: () => const QuizPage(),
+        binding: QuizBinding(),
+        transition: Transition.fadeIn,
+      ),
+    ],
   ),
 ];
