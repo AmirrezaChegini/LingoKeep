@@ -6,6 +6,8 @@ import 'package:lingo_keep/features/quiz/presentation/binding/quiz_binding.dart'
 import 'package:lingo_keep/features/quiz/presentation/ui/quiz_page.dart';
 import 'package:lingo_keep/features/sample/presentation/binding/sample_binding.dart';
 import 'package:lingo_keep/features/sample/presentation/ui/sample_page.dart';
+import 'package:lingo_keep/features/add/presentation/binding/add_binding.dart';
+import 'package:lingo_keep/features/add/presentation/ui/add_page.dart';
 import 'package:lingo_keep/features/words/presentation/binding/words_binding.dart';
 import 'package:lingo_keep/features/words/presentation/ui/words_page.dart';
 import 'package:get/get.dart';
@@ -16,6 +18,7 @@ class Routes {
   factory Routes() => _i;
 
   static const String samplePage = '/sample_page';
+  static const String addPage = '/add_page';
   static const String masterPage = '/';
   static const String wordsPage = '/words_page';
   static const String reviewPage = '/review_page';
@@ -27,6 +30,11 @@ final List<GetPage> appPages = [
     name: Routes.samplePage,
     page: () => const SamplePage(),
     binding: SampleBinding(),
+  ),
+  GetPage(
+    name: Routes.addPage,
+    page: () => const AddPage(),
+    binding: AddBinding(),
   ),
 
   GetPage(

@@ -18,8 +18,7 @@ class SampleController extends GetxController with StateMixin {
   final GetSampleUseCase _getSampleUseCase;
 
   /// ----- Variables -----
-  SampleEntity sampleEntity = const SampleEntity();
-
+  final Rx<SampleEntity> sampleEntity = Rx(const SampleEntity());
   SampleParams sampleParams = SampleParams();
 
   /// ------ Controllers ------
@@ -35,7 +34,7 @@ class SampleController extends GetxController with StateMixin {
     await _getSampleUseCase(sampleParams).then(
       (value) => value.fold(
         (data) {
-          sampleEntity = data;
+          sampleEntity.value = data;
           change('', status: RxStatus.success());
         },
         (error) {
