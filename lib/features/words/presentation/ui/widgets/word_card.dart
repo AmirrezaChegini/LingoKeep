@@ -4,10 +4,20 @@ import 'package:lingo_keep/core/widgets/animation/flip_animation.dart';
 import 'package:lingo_keep/features/words/params/words_enums.dart';
 
 class WordCard extends StatelessWidget {
-  const new({super.key, this.word, this.meaning});
+  const WordCard({
+    super.key,
+    this.word,
+    this.meaning,
+    this.width,
+    this.height,
+    this.showShadow = true,
+  });
 
   final String? word;
   final String? meaning;
+  final double? width;
+  final double? height;
+  final bool showShadow;
 
   @override
   Widget build(BuildContext context) {
@@ -19,11 +29,15 @@ class WordCard extends StatelessWidget {
 
   Container _card({required String title, required CardEnum cardEnum}) {
     return Container(
+      width: width,
+      height: height,
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
         borderRadius: const BorderRadius.all(Radius.circular(16)),
         color: CardEnum.backgroundColor[cardEnum],
-        boxShadow: [CardEnum.shadow[cardEnum] ?? const BoxShadow()],
+        boxShadow: !showShadow
+            ? null
+            : [CardEnum.shadow[cardEnum] ?? const BoxShadow()],
       ),
       child: Stack(
         alignment: Alignment.center,
