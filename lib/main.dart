@@ -29,7 +29,10 @@ class MainApp extends StatelessWidget {
       themeMode: ThemeService.getTheme(),
       locale: const Locale('en', 'US'),
       fallbackLocale: const Locale('en', 'US'),
-      supportedLocales: const [Locale('en', 'US')],
+      supportedLocales: const [
+        Locale('en', 'US'),
+        Locale('fa', 'IR'),
+      ],
       getPages: appPages,
       initialRoute: Routes.masterPage,
       localizationsDelegates: const [

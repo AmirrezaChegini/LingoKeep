@@ -111,6 +111,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Quiz'**
   String get quiz;
+
+  /// No description provided for @front.
+  ///
+  /// In en, this message translates to:
+  /// **'Front'**
+  String get front;
+
+  /// No description provided for @back.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get back;
+
+  /// No description provided for @my_words.
+  ///
+  /// In en, this message translates to:
+  /// **'My Words'**
+  String get my_words;
 }
 
 class _AppLocalizationsDelegate

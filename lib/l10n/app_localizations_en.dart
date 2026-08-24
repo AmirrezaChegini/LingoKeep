@@ -17,4 +17,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get quiz => 'Quiz';
+
+  @override
+  String get front => 'Front';
+
+  @override
+  String get back => 'Back';
+
+  @override
+  String get my_words => 'My Words';
 }
