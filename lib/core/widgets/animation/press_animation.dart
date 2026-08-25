@@ -43,6 +43,7 @@ class _PressAnimationState extends State<PressAnimation>
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
+      behavior: HitTestBehavior.opaque,
       onTapDown: (_) => _controller.forward(),
       onTapUp: (_) {
         _controller.reverse().then((_) => widget.onTap());

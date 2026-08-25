@@ -1,3 +1,4 @@
+import 'package:lingo_keep/core/routers/my_routes.dart';
 import 'package:lingo_keep/core/utils/base_status.dart';
 import 'package:lingo_keep/features/words/domain/entity/word_entity.dart';
 import 'package:lingo_keep/features/words/domain/usecases/get_words_usecase.dart';
@@ -28,6 +29,9 @@ class WordsController extends GetxController with StateMixin {
   final Rx<BaseStatus> getWordsStatus = Rx(const BaseInit());
 
   /// ------ Functions ------
+  void goToAddPage(){
+    Get.toNamed(Routes.addPage);
+  }
 
   /// ------ Api Calls ------
   Future<void> getWords() async {

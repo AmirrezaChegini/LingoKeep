@@ -26,4 +26,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get my_words => 'My Words';
+
+  @override
+  String get word => 'Word';
+
+  @override
+  String get meaning => 'Meaning';
+
+  @override
+  String get example => 'Example';
+
+  @override
+  String get submit => 'Submit';
 }

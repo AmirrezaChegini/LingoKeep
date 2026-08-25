@@ -12,9 +12,7 @@ class WordsPage extends GetView<WordsController> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: const WordAppbar(),
-      floatingActionButton: WordFab(
-        onTap: () {},
-      ),
+      floatingActionButton: WordFab(onTap: controller.goToAddPage),
       body: GridView.builder(
         itemCount: 20,
         padding: const EdgeInsets.all(16),

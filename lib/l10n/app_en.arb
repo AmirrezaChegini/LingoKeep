@@ -5,5 +5,9 @@
   "quiz": "Quiz",
   "front": "Front",
   "back": "Back",
-  "my_words": "My Words"
+  "my_words": "My Words",
+  "word": "Word",
+  "meaning": "Meaning",
+  "example": "Example",
+  "submit": "Submit"
 }
