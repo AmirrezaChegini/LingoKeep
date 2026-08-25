@@ -9,5 +9,9 @@
   "word": "Word",
   "meaning": "Meaning",
   "example": "Example",
-  "submit": "Submit"
+  "submit": "Submit",
+  "empty_title": "Your Vocabulary Journey Begins Here",
+  "empty_desc": "LingoKeep is ready to help you learn. Start adding new words, phrases, and definitions to create your personalizes study decks.",
+  "correct_answers": "Correct Answers",
+  "wrong_answers": "Wrong Answers"
 }

@@ -1,3 +1,4 @@
+import 'package:lingo_keep/core/routers/my_routes.dart';
 import 'package:lingo_keep/core/utils/base_status.dart';
 import 'package:lingo_keep/features/quiz/domain/entity/quiz_entity.dart';
 import 'package:lingo_keep/features/quiz/domain/usecases/get_quiz_usecase.dart';
@@ -28,6 +29,9 @@ class QuizController extends GetxController with StateMixin {
   final Rx<BaseStatus> getQuizStatus = Rx(const BaseInit());
 
   /// ------ Functions ------
+  void goToQuizPage() {
+    Get.toNamed(Routes.quizPage);
+  }
 
   /// ------ Api Calls ------
   Future<void> getQuiz() async {

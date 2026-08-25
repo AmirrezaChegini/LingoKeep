@@ -1,14 +1,49 @@
 import 'package:flutter/material.dart';
-import 'package:lingo_keep/features/quiz/presentation/controller/quiz_controller.dart';
 import 'package:get/get.dart';
+import 'package:lingo_keep/core/widgets/gap.dart';
+import 'package:lingo_keep/core/widgets/progress/my_linear_progress.dart';
+import 'package:lingo_keep/features/add/presentation/ui/widgets/add_app_bar.dart';
+import 'package:lingo_keep/features/quiz/presentation/controller/quiz_controller.dart';
+import 'package:lingo_keep/features/quiz/presentation/ui/widgets/quiz_answer.dart';
+import 'package:lingo_keep/features/quiz/presentation/ui/widgets/quiz_question.dart';
 
 class QuizPage extends GetView<QuizController> {
   const QuizPage({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return const Scaffold(
-      body: Center(child: Text('Quiz Page'),),
+    return Scaffold(
+      appBar: const AddAppBar(),
+      body: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            children: [
+              20.0.gapHeight,
+              const MyLinearProgress(progress: 20 / 20),
+              32.0.gapHeight,
+              const QuizQuestion(),
+              50.0.gapHeight,
+              _answers(),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  ListView _answers() {
+    return ListView.separated(
+      itemCount: 4,
+      separatorBuilder: (context, index) => 12.0.gapHeight,
+      shrinkWrap: true,
+      physics: const NeverScrollableScrollPhysics(),
+      itemBuilder: (context, index) => QuizAnswer(
+        onTap: () {},
+        answer: 'asdasd',
+        selected: false,
+        correct: true,
+      ),
     );
   }
 }

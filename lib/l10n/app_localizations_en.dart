@@ -38,4 +38,17 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get submit => 'Submit';
+
+  @override
+  String get empty_title => 'Your Vocabulary Journey Begins Here';
+
+  @override
+  String get empty_desc =>
+      'LingoKeep is ready to help you learn. Start adding new words, phrases, and definitions to create your personalizes study decks.';
+
+  @override
+  String get correct_answers => 'Correct Answers';
+
+  @override
+  String get wrong_answers => 'Wrong Answers';
 }

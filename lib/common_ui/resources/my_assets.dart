@@ -4,19 +4,19 @@ class MyAssets {
   factory MyAssets() => _i;
 
   /// ----- Images -----
-  static const String sample = 'assets/image/sample.png';
+  static const String empty = 'assets/images/empty.png';
 
   /// ----- Svg -----
-  static const String sampleSvg = 'assets/image/sample.svg';
+  static const String sampleSvg = 'assets/icons/sample.svg';
 
   /// ----- Audios -----
-  static const String sampleAudio = 'assets/audio/sample.mp3';
+  static const String sampleAudio = 'assets/audios/sample.mp3';
 
   /// ----- Videos -----
-  static const String sampleVideo = 'assets/video/sample.mp4';
+  static const String sampleVideo = 'assets/videos/sample.mp4';
 
 
   static const List<String> images = [
-    sample,
+    empty,
   ];
 }

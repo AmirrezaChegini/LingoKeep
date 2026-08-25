@@ -41,7 +41,7 @@ class MasterController extends GetxController with StateMixin {
       title: Get.context!.translate.quiz,
       icon: Icons.fact_check_outlined,
       activeIcon: Icons.fact_check,
-      onTap: () => Get.rootDelegate.toNamed(Routes.quizPage),
+      onTap: () => Get.rootDelegate.toNamed(Routes.historyQuizPage),
     ),
   ];
 

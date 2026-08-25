@@ -153,6 +153,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Submit'**
   String get submit;
+
+  /// No description provided for @empty_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Vocabulary Journey Begins Here'**
+  String get empty_title;
+
+  /// No description provided for @empty_desc.
+  ///
+  /// In en, this message translates to:
+  /// **'LingoKeep is ready to help you learn. Start adding new words, phrases, and definitions to create your personalizes study decks.'**
+  String get empty_desc;
+
+  /// No description provided for @correct_answers.
+  ///
+  /// In en, this message translates to:
+  /// **'Correct Answers'**
+  String get correct_answers;
+
+  /// No description provided for @wrong_answers.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong Answers'**
+  String get wrong_answers;
 }
 
 class _AppLocalizationsDelegate
