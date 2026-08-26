@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:lingo_keep/core/routers/my_routes.dart';
 import 'package:lingo_keep/core/utils/my_localization.dart';
 import 'package:lingo_keep/core/widgets/snackbar/show_snackbar.dart';
@@ -7,7 +8,7 @@ import 'package:lingo_keep/features/words/domain/usecases/add_word_usecase.dart'
 import 'package:lingo_keep/features/words/domain/usecases/delete_words_usecase.dart';
 import 'package:lingo_keep/features/words/domain/usecases/edit_words_usecase.dart';
 import 'package:lingo_keep/features/words/domain/usecases/get_words_usecase.dart';
-import 'package:get/get.dart';
+import 'package:lingo_keep/features/words/domain/usecases/search_words_usecase.dart';
 import 'package:lingo_keep/features/words/params/words_params.dart';
 
 class WordsController extends GetxController {
@@ -17,6 +18,7 @@ class WordsController extends GetxController {
     this._addWordUseCase,
     this._editWordsUseCase,
     this._deleteWordsUseCase,
+    this._searchWordsUseCase,
   );
 
   @override
@@ -24,6 +26,7 @@ class WordsController extends GetxController {
     super.onInit();
     getWords();
     scrollController.addListener(scrollListener);
+    searchController.addListener(searchLister);
   }
 
   @override
@@ -31,8 +34,12 @@ class WordsController extends GetxController {
     super.dispose();
     wordController.dispose();
     meaningController.dispose();
+    searchController.dispose();
     scrollController
       ..removeListener(scrollListener)
+      ..dispose();
+    searchController
+      ..removeListener(searchLister)
       ..dispose();
   }
 
@@ -41,17 +48,21 @@ class WordsController extends GetxController {
   final AddWordUseCase _addWordUseCase;
   final EditWordsUseCase _editWordsUseCase;
   final DeleteWordsUseCase _deleteWordsUseCase;
+  final SearchWordsUseCase _searchWordsUseCase;
 
   /// ----- Variables -----
   final RxList<WordEntity> words = RxList.empty();
+  final RxList<WordEntity> searchWordList = RxList.empty();
   WordsParams wordsParams = WordsParams();
   int page = 0;
   bool stopLoad = false;
+  final RxBool showSearchList = RxBool(false);
   WordEntity? chooseWord;
 
   /// ------ Controllers ------
   final TextEditingController wordController = TextEditingController();
   final TextEditingController meaningController = TextEditingController();
+  final TextEditingController searchController = TextEditingController();
   final ScrollController scrollController = ScrollController();
 
   /// ------ Statuses ------
@@ -91,6 +102,16 @@ class WordsController extends GetxController {
     }
   }
 
+  void searchLister(){
+    if(searchController.text.isEmpty){
+      showSearchList.value = false;
+    } else {
+      showSearchList.value = true;
+      wordsParams.search = searchController.text;
+      searchWords();
+    }
+  }
+
   /// ------ Api Calls ------
   Future<void> getWords() async {
     await _getWordsUseCase(wordsParams).then(
@@ -106,6 +127,14 @@ class WordsController extends GetxController {
           stopLoad = true;
         },
       ),
+    );
+  }
+
+  Future<void> searchWords() async {
+    await _searchWordsUseCase(wordsParams).then(
+      (value) => value.fold((data) {
+        searchWordList.value = data;
+      }, (error) {}),
     );
   }
 

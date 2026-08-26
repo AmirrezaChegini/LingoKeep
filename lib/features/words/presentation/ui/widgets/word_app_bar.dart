@@ -5,7 +5,9 @@ import 'package:lingo_keep/core/utils/my_localization.dart';
 import 'package:lingo_keep/core/widgets/text_field/search_text_field.dart';
 
 class WordAppbar extends StatelessWidget implements PreferredSizeWidget {
-  const new({super.key});
+  const WordAppbar({super.key, this.controller});
+
+  final TextEditingController? controller;
 
   @override
   Widget build(BuildContext context) {
@@ -22,9 +24,9 @@ class WordAppbar extends StatelessWidget implements PreferredSizeWidget {
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(bottom: Radius.circular(24)),
       ),
-      bottom: const PreferredSize(
-        preferredSize: Size.fromHeight(kToolbarHeight),
-        child: SearchTextField(),
+      bottom: PreferredSize(
+        preferredSize: const Size.fromHeight(kToolbarHeight),
+        child: SearchTextField(controller: controller),
       ),
     );
   }

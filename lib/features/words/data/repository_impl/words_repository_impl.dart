@@ -84,4 +84,24 @@ class WordsRepositoryImpl implements IWordsRepository {
       }
     }
   }
+
+  @override
+  Future<DataState<List<WordEntity>, MyException>> searchWords({
+    required WordsParams params,
+  }) async {
+    try {
+      final List<WordEntity> response = await _datasource.searchWords(
+        params: params,
+      );
+      return DataState.success(response);
+    } on MyException catch (e) {
+      return DataState.error(e);
+    } catch (e) {
+      if (kDebugMode) {
+        rethrow;
+      } else {
+        return DataState.error(MyException(errorMessage: '$e'));
+      }
+    }
+  }
 }

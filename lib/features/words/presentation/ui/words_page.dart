@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:lingo_keep/core/widgets/states/empty_state.dart';
 import 'package:lingo_keep/features/words/domain/entity/word_entity.dart';
 import 'package:lingo_keep/features/words/presentation/controller/words_controller.dart';
-import 'package:get/get.dart';
+import 'package:lingo_keep/features/words/presentation/ui/widgets/word_app_bar.dart';
 import 'package:lingo_keep/features/words/presentation/ui/widgets/word_card.dart';
 import 'package:lingo_keep/features/words/presentation/ui/widgets/word_fab.dart';
-import 'package:lingo_keep/features/words/presentation/ui/widgets/word_app_bar.dart';
 
 class WordsPage extends GetView<WordsController> {
   const WordsPage({super.key});
@@ -13,7 +13,7 @@ class WordsPage extends GetView<WordsController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: const WordAppbar(),
+      appBar: WordAppbar(controller: controller.searchController),
       floatingActionButton: WordFab(onTap: controller.goToAddPage),
       body: Obx(() {
         if (controller.words.isEmpty) {
@@ -26,7 +26,9 @@ class WordsPage extends GetView<WordsController> {
   }
 
   Widget _list() {
-    final List<WordEntity> words = controller.words;
+    final List<WordEntity> words = controller.showSearchList.value
+        ? controller.searchWordList
+        : controller.words;
     return GridView.builder(
       itemCount: words.length,
       padding: const EdgeInsets.all(16),

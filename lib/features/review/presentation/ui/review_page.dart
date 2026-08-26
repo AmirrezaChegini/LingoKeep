@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:lingo_keep/core/widgets/animation/draggable_card.dart';
+import 'package:lingo_keep/core/widgets/states/empty_state.dart';
 import 'package:lingo_keep/features/review/presentation/controller/review_controller.dart';
 import 'package:lingo_keep/features/words/domain/entity/word_entity.dart';
 import 'package:lingo_keep/features/words/presentation/ui/widgets/word_card.dart';
@@ -10,7 +11,17 @@ class ReviewPage extends GetView<ReviewController> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(body: Center(child: _cards()));
+    return Scaffold(
+      body: Center(
+        child: Obx(() {
+          if (controller.words.isEmpty) {
+            return const EmptyState();
+          } else {
+            return _cards();
+          }
+        }),
+      ),
+    );
   }
 
   Widget _cards() {

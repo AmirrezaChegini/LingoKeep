@@ -5,6 +5,7 @@ class WordsParams {
   String? meaning;
   WordEntity? wordEntity;
   int? page;
+  String? search;
 
   WordsParams();
 }

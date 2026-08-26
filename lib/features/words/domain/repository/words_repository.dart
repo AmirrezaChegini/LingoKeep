@@ -7,6 +7,9 @@ abstract class IWordsRepository {
   Future<DataState<List<WordEntity>, MyException>> getWords({
     required WordsParams params,
   });
+  Future<DataState<List<WordEntity>, MyException>> searchWords({
+    required WordsParams params,
+  });
   Future<DataState<WordEntity, MyException>> addWord({
     required WordsParams params,
   });
