@@ -4,7 +4,9 @@ import 'package:lingo_keep/common_ui/theme/my_theme.dart';
 import 'package:lingo_keep/core/utils/screen_size.dart';
 
 class QuizQuestion extends StatelessWidget {
-  const new({super.key});
+  const QuizQuestion({super.key, this.question});
+
+  final String? question;
 
   @override
   Widget build(BuildContext context) {
@@ -19,7 +21,7 @@ class QuizQuestion extends StatelessWidget {
         border: Border.all(width: 1, color: context.white),
       ),
       child: Text(
-        'Example',
+        question ?? '',
         maxLines: 5,
         textAlign: TextAlign.center,
         style: MyTextStyle.semiBold.copyWith(fontSize: 24),

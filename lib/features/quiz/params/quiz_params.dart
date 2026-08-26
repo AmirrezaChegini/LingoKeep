@@ -1,9 +1,7 @@
+import 'package:lingo_keep/features/quiz/domain/entity/quiz_entity.dart';
+
 class QuizParams {
-  int? id;
+  QuizEntity? quiz;
 
   QuizParams();
-
-  Map<String, dynamic> get toJson => {
-    if (id != null) 'id': id,
-  };
 }

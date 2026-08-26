@@ -4,24 +4,34 @@ import 'package:lingo_keep/common_ui/theme/my_theme.dart';
 import 'package:lingo_keep/core/widgets/animation/press_animation.dart';
 import 'package:lingo_keep/core/widgets/shadows/inner_shadow.dart';
 
-class QuizAnswer extends StatelessWidget {
+class QuizAnswer extends StatefulWidget {
   const QuizAnswer({
     super.key,
     this.answer,
-    this.selected = false,
-    this.correct,
+    this.correctAnswer,
     required this.onTap,
   });
 
   final String? answer;
-  final bool selected;
-  final bool? correct;
-  final VoidCallback onTap;
+  final String? correctAnswer;
+  final void Function({required bool isCorrect}) onTap;
+
+  @override
+  State<QuizAnswer> createState() => _QuizAnswerState();
+}
+
+class _QuizAnswerState extends State<QuizAnswer> {
+  bool selected = false;
 
   @override
   Widget build(BuildContext context) {
     return PressAnimation(
-      onTap: onTap,
+      onTap: () {
+        setState(() {
+          selected = true;
+        });
+        widget.onTap.call(isCorrect: widget.answer == widget.correctAnswer);
+      },
       child: InnerShadow(
         borderRadius: const BorderRadius.all(Radius.circular(12)),
         shadows: [
@@ -36,13 +46,13 @@ class QuizAnswer extends StatelessWidget {
           child: ListTile(
             minTileHeight: 0,
             minVerticalPadding: 0,
-            title: Text(answer ?? ''),
+            title: Text(widget.answer ?? ''),
             tileColor: context.answerColor,
             selected: selected,
-            selectedTileColor: correct ?? false
+            selectedTileColor: widget.answer == widget.correctAnswer
                 ? context.quizSuccess
                 : context.quizErrorBG,
-            selectedColor: correct ?? false
+            selectedColor: widget.answer == widget.correctAnswer
                 ? context.textMain
                 : context.quizError,
             titleTextStyle: MyTextStyle.medium.copyWith(fontSize: 16),

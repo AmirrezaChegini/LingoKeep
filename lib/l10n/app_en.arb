@@ -12,10 +12,13 @@
   "submit": "Submit",
   "empty_title": "Your Vocabulary Journey Begins Here",
   "empty_desc": "LingoKeep is ready to help you learn. Start adding new words, phrases, and definitions to create your personalizes study decks.",
+  "empty_quiz_title": "No Quizzes Yet",
+  "empty_quiz_desc": "Complete your first quiz to see your results and progress history here!",
   "correct_answers": "Correct Answers",
   "wrong_answers": "Wrong Answers",
   "added_successfully": "Added Successfully",
   "please_fill_all_fields": "Please fill all fields.",
   "edit": "Edit",
-  "delete": "Delete"
+  "delete": "Delete",
+  "create_quiz_error": "You need to save at least 20 words."
 }

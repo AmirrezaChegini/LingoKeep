@@ -166,6 +166,18 @@ abstract class AppLocalizations {
   /// **'LingoKeep is ready to help you learn. Start adding new words, phrases, and definitions to create your personalizes study decks.'**
   String get empty_desc;
 
+  /// No description provided for @empty_quiz_title.
+  ///
+  /// In en, this message translates to:
+  /// **'No Quizzes Yet'**
+  String get empty_quiz_title;
+
+  /// No description provided for @empty_quiz_desc.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete your first quiz to see your results and progress history here!'**
+  String get empty_quiz_desc;
+
   /// No description provided for @correct_answers.
   ///
   /// In en, this message translates to:
@@ -201,6 +213,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Delete'**
   String get delete;
+
+  /// No description provided for @create_quiz_error.
+  ///
+  /// In en, this message translates to:
+  /// **'You need to save at least 20 words.'**
+  String get create_quiz_error;
 }
 
 class _AppLocalizationsDelegate

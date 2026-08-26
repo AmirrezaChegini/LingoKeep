@@ -2,24 +2,23 @@
 // Do not modify
 // Check in to version control
 
-import 'package:hive_ce_flutter/hive_ce_flutter.dart';
-import 'package:lingo_keep/core/constants/my_constants.dart';
+import 'package:hive_ce/hive_ce.dart';
+import 'package:lingo_keep/features/quiz/domain/entity/question_entity.dart';
+import 'package:lingo_keep/features/quiz/domain/entity/quiz_entity.dart';
 import 'package:lingo_keep/features/words/domain/entity/word_entity.dart';
 
 extension HiveRegistrar on HiveInterface {
   void registerAdapters() {
+    registerAdapter(QuestionEntityAdapter());
+    registerAdapter(QuizEntityAdapter());
     registerAdapter(WordEntityAdapter());
   }
 }
 
 extension IsolatedHiveRegistrar on IsolatedHiveInterface {
   void registerAdapters() {
+    registerAdapter(QuestionEntityAdapter());
+    registerAdapter(QuizEntityAdapter());
     registerAdapter(WordEntityAdapter());
   }
-}
-
-Future<void> initHive() async {
-  await Hive.initFlutter();
-  Hive.registerAdapter<WordEntity>(WordEntityAdapter());
-  await Hive.openBox<WordEntity>(MyConstants.wordBox);
 }

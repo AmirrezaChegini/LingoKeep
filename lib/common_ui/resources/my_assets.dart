@@ -5,6 +5,7 @@ class MyAssets {
 
   /// ----- Images -----
   static const String empty = 'assets/images/empty.png';
+  static const String emptyQuiz = 'assets/images/empty_quiz.png';
 
   /// ----- Svg -----
   static const String sampleSvg = 'assets/icons/sample.svg';
@@ -18,5 +19,6 @@ class MyAssets {
 
   static const List<String> images = [
     empty,
+    emptyQuiz,
   ];
 }

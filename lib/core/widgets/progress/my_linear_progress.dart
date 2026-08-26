@@ -5,9 +5,10 @@ import 'package:lingo_keep/common_ui/theme/my_theme.dart';
 import 'package:lingo_keep/core/utils/screen_size.dart';
 
 class MyLinearProgress extends StatelessWidget {
-  final double progress;
+  const MyLinearProgress({super.key, this.maxValue, this.currentValue});
 
-  const MyLinearProgress({super.key, required this.progress});
+  final int? maxValue;
+  final int? currentValue;
 
   @override
   Widget build(BuildContext context) {
@@ -15,7 +16,10 @@ class MyLinearProgress extends StatelessWidget {
       spacing: 8,
       crossAxisAlignment: CrossAxisAlignment.end,
       children: [
-        Text('3/20', style: MyTextStyle.medium.copyWith(fontSize: 14)),
+        Text(
+          '${(currentValue ?? -1) + 1}/${maxValue ?? 0}',
+          style: MyTextStyle.medium.copyWith(fontSize: 14),
+        ),
         Container(
           height: 8,
           width: context.widthScreen,
@@ -26,7 +30,10 @@ class MyLinearProgress extends StatelessWidget {
           child: LayoutBuilder(
             builder: (context, constraints) {
               return TweenAnimationBuilder<double>(
-                tween: Tween<double>(begin: 0, end: progress),
+                tween: Tween<double>(
+                  begin: 0,
+                  end: (((currentValue ?? -1) + 1) / (maxValue ?? 1)),
+                ),
                 duration: const Duration(milliseconds: 500),
                 curve: Curves.easeInOut,
                 builder: (context, value, child) {

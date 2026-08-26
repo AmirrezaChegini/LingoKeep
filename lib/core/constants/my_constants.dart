@@ -9,4 +9,6 @@ class MyConstants {
 
   /// Other key
   static const String wordBox = 'WORD_BOX';
+  static const String questionBox = 'QUESTION_BOX';
+  static const String quizBox = 'QUIZ_BOX';
 }

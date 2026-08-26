@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:lingo_keep/common_ui/resources/my_colors.dart';
+import 'package:flutter/services.dart';
 import 'package:get/get.dart';
+import 'package:lingo_keep/common_ui/resources/my_colors.dart';
 
 enum ColorsName {
   white,
@@ -28,11 +29,21 @@ class MyTheme {
 
   static final ThemeData light = ThemeData(
     brightness: Brightness.light,
+    appBarTheme: const AppBarTheme(
+      systemOverlayStyle: SystemUiOverlayStyle(
+        statusBarBrightness: Brightness.light
+      ),
+    ),
     scaffoldBackgroundColor: MyColors.backgroundApp,
   );
 
   static final ThemeData dark = ThemeData(
     brightness: Brightness.dark,
+    appBarTheme: const AppBarTheme(
+      systemOverlayStyle: SystemUiOverlayStyle(
+          statusBarBrightness: Brightness.dark
+      ),
+    ),
     scaffoldBackgroundColor: MyColors.backgroundApp,
   );
 

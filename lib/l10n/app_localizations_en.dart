@@ -47,6 +47,13 @@ class AppLocalizationsEn extends AppLocalizations {
       'LingoKeep is ready to help you learn. Start adding new words, phrases, and definitions to create your personalizes study decks.';
 
   @override
+  String get empty_quiz_title => 'No Quizzes Yet';
+
+  @override
+  String get empty_quiz_desc =>
+      'Complete your first quiz to see your results and progress history here!';
+
+  @override
   String get correct_answers => 'Correct Answers';
 
   @override
@@ -63,4 +70,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get delete => 'Delete';
+
+  @override
+  String get create_quiz_error => 'You need to save at least 20 words.';
 }

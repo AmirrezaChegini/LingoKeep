@@ -12,9 +12,49 @@ class QuizRepositoryImpl implements IQuizRepository {
   const QuizRepositoryImpl(this._datasource);
 
   @override
-  Future<DataState<QuizEntity, MyException>> getData({required QuizParams params}) async {
+  Future<DataState<QuizEntity, MyException>> createQuiz({
+    required QuizParams params,
+  }) async {
     try {
-      final QuizEntity response = await _datasource.getData(params: params);
+      final QuizEntity response = await _datasource.createQuiz(params: params);
+      return DataState.success(response);
+    } on MyException catch (e) {
+      return DataState.error(e);
+    } catch (e) {
+      if (kDebugMode) {
+        rethrow;
+      } else {
+        return DataState.error(MyException(errorMessage: '$e'));
+      }
+    }
+  }
+
+  @override
+  Future<DataState<List<QuizEntity>, MyException>> getQuizzes({
+    required QuizParams params,
+  }) async {
+    try {
+      final List<QuizEntity> response = await _datasource.getQuizzes(
+        params: params,
+      );
+      return DataState.success(response);
+    } on MyException catch (e) {
+      return DataState.error(e);
+    } catch (e) {
+      if (kDebugMode) {
+        rethrow;
+      } else {
+        return DataState.error(MyException(errorMessage: '$e'));
+      }
+    }
+  }
+
+  @override
+  Future<DataState<String, MyException>> removeQuiz({
+    required QuizParams params,
+  }) async {
+    try {
+      final String response = await _datasource.removeQuiz(params: params);
       return DataState.success(response);
     } on MyException catch (e) {
       return DataState.error(e);
