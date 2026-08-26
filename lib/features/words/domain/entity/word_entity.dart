@@ -1,20 +1,15 @@
-import 'package:equatable/equatable.dart';
+import 'package:hive_ce/hive_ce.dart';
 
-class WordEntity extends Equatable {
-  final int? id;
-  final String? word;
-  final String? meaning;
+part 'word_entity.g.dart';
 
-  const WordEntity({
-    this.id,
-    this.word,
-    this.meaning,
-  });
+@HiveType(typeId: 0)
+class WordEntity extends HiveObject {
+  @HiveField(0)
+  int? id;
+  @HiveField(1)
+  String? word;
+  @HiveField(2)
+  String? meaning;
 
-  @override
-  List<Object?> get props => [
-        id,
-        word,
-        meaning,
-      ];
+  WordEntity({this.id, this.word, this.meaning});
 }

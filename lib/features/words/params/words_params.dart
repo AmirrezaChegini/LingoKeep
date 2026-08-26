@@ -1,9 +1,10 @@
+import 'package:lingo_keep/features/words/domain/entity/word_entity.dart';
+
 class WordsParams {
-  int? id;
+  String? word;
+  String? meaning;
+  WordEntity? wordEntity;
+  int? page;
 
   WordsParams();
-
-  Map<String, dynamic> get toJson => {
-    if (id != null) 'id': id,
-  };
 }

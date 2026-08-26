@@ -1,29 +1,34 @@
 import 'package:flutter/material.dart';
 import 'package:lingo_keep/common_ui/resources/my_text_style.dart';
 import 'package:lingo_keep/core/widgets/animation/flip_animation.dart';
+import 'package:lingo_keep/core/widgets/pop_up_menu/enums/pop_up_enum.dart';
+import 'package:lingo_keep/core/widgets/pop_up_menu/my_pop_up_menu.dart';
+import 'package:lingo_keep/features/words/domain/entity/word_entity.dart';
 import 'package:lingo_keep/features/words/params/words_enums.dart';
 
 class WordCard extends StatelessWidget {
   const WordCard({
     super.key,
     this.word,
-    this.meaning,
     this.width,
     this.height,
     this.showShadow = true,
+    this.onEdit,
+    this.onDelete,
   });
 
-  final String? word;
-  final String? meaning;
+  final WordEntity? word;
   final double? width;
   final double? height;
   final bool showShadow;
+  final void Function({WordEntity? word})? onEdit;
+  final void Function({WordEntity? word})? onDelete;
 
   @override
   Widget build(BuildContext context) {
     return FlipAnimation(
-      frontChild: _card(title: word ?? '', cardEnum: .front),
-      backChild: _card(title: meaning ?? '', cardEnum: .back),
+      frontChild: _card(title: word?.word ?? '', cardEnum: .front),
+      backChild: _card(title: word?.meaning ?? '', cardEnum: .back),
     );
   }
 
@@ -31,7 +36,7 @@ class WordCard extends StatelessWidget {
     return Container(
       width: width,
       height: height,
-      padding: const EdgeInsets.all(12),
+      padding: const EdgeInsets.only(bottom: 12),
       decoration: BoxDecoration(
         borderRadius: const BorderRadius.all(Radius.circular(16)),
         color: CardEnum.backgroundColor[cardEnum],
@@ -42,12 +47,31 @@ class WordCard extends StatelessWidget {
       child: Stack(
         alignment: Alignment.center,
         children: [
-          Text(
-            title,
-            maxLines: 5,
-            style: MyTextStyle.semiBold.copyWith(
-              fontSize: 18,
-              color: CardEnum.textColor[cardEnum],
+          if (cardEnum == CardEnum.front)
+            PositionedDirectional(
+              top: 0,
+              end: 0,
+              child: MyPopUpMenu(
+                backgroundColor: CardEnum.backgroundColor[cardEnum],
+                iconColor: CardEnum.textColor[cardEnum],
+                onSelected: (popupEnum) {
+                  if (popupEnum == PopUpEnum.edit) {
+                    onEdit?.call(word: word);
+                  } else {
+                    onDelete?.call(word: word);
+                  }
+                },
+              ),
+            ),
+          Padding(
+            padding: const EdgeInsets.all(12),
+            child: Text(
+              title,
+              maxLines: 5,
+              style: MyTextStyle.semiBold.copyWith(
+                fontSize: 18,
+                color: CardEnum.textColor[cardEnum],
+              ),
             ),
           ),
           Positioned(

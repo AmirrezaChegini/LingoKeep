@@ -6,6 +6,7 @@ import 'package:lingo_keep/core/utils/auth_storage.dart';
 import 'package:lingo_keep/core/routers/my_routes.dart';
 import 'package:get/get.dart';
 import 'package:lingo_keep/core/utils/local_storage.dart';
+import 'package:lingo_keep/hive_registrar.g.dart';
 import 'package:lingo_keep/init_bindings.dart';
 import 'package:lingo_keep/l10n/app_localizations.dart';
 
@@ -13,6 +14,7 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Future.wait([
     LocalStorage.init(),
+    initHive(),
   ]);
   AuthStorage.loadData();
   runApp(const MainApp());

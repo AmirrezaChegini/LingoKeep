@@ -6,8 +6,8 @@ import 'package:lingo_keep/core/utils/my_localization.dart';
 import 'package:lingo_keep/core/widgets/animation/press_animation.dart';
 import 'package:lingo_keep/core/widgets/gap.dart';
 
-class AddAppBar extends StatelessWidget implements PreferredSizeWidget {
-  const AddAppBar({super.key});
+class WordAddAppBar extends StatelessWidget implements PreferredSizeWidget {
+  const WordAddAppBar({super.key});
 
   @override
   Widget build(BuildContext context) {

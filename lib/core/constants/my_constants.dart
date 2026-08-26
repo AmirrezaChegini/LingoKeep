@@ -8,4 +8,5 @@ class MyConstants {
   static const String theme = 'THEME';
 
   /// Other key
+  static const String wordBox = 'WORD_BOX';
 }

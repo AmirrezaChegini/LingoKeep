@@ -51,4 +51,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get wrong_answers => 'Wrong Answers';
+
+  @override
+  String get added_successfully => 'Added Successfully';
+
+  @override
+  String get please_fill_all_fields => 'Please fill all fields.';
+
+  @override
+  String get edit => 'Edit';
+
+  @override
+  String get delete => 'Delete';
 }

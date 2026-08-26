@@ -6,15 +6,15 @@ import 'package:lingo_keep/core/utils/my_localization.dart';
 import 'package:lingo_keep/core/utils/screen_size.dart';
 import 'package:lingo_keep/core/widgets/animation/press_animation.dart';
 
-class AddButton extends StatelessWidget {
-  const AddButton({super.key, this.onTap});
+class WordAddButton extends StatelessWidget {
+  const WordAddButton({super.key, required this.onTap});
 
-  final VoidCallback? onTap;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
     return PressAnimation(
-      onTap: () {},
+      onTap: onTap,
       child: Container(
         height: 54,
         width: context.widthScreen,

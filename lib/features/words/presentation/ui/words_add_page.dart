@@ -1,18 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:lingo_keep/core/utils/my_localization.dart';
 import 'package:lingo_keep/core/widgets/text_field/add_text_field.dart';
-import 'package:lingo_keep/features/add/presentation/controller/add_controller.dart';
 import 'package:get/get.dart';
-import 'package:lingo_keep/features/add/presentation/ui/widgets/add_app_bar.dart';
-import 'package:lingo_keep/features/add/presentation/ui/widgets/add_button.dart';
+import 'package:lingo_keep/features/words/presentation/controller/words_controller.dart';
+import 'package:lingo_keep/features/words/presentation/ui/widgets/word_add_app_bar.dart';
+import 'package:lingo_keep/features/words/presentation/ui/widgets/word_add_button.dart';
 
-class AddPage extends GetView<AddController> {
-  const AddPage({super.key});
+class WordsAddPage extends GetView<WordsController> {
+  const WordsAddPage({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: const AddAppBar(),
+      appBar: const WordAddAppBar(),
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -34,6 +34,7 @@ class AddPage extends GetView<AddController> {
 
   AddTextField _wordField(BuildContext context) {
     return AddTextField(
+      controller: controller.wordController,
       title: context.translate.word,
       icon: Icons.mode_edit_outlined,
       hintText: context.translate.example,
@@ -44,6 +45,7 @@ class AddPage extends GetView<AddController> {
 
   AddTextField _meaningField(BuildContext context) {
     return AddTextField(
+      controller: controller.meaningController,
       title: context.translate.meaning,
       icon: Icons.translate,
       hintText: context.translate.example,
@@ -54,7 +56,7 @@ class AddPage extends GetView<AddController> {
     );
   }
 
-  AddButton _button() {
-    return const AddButton();
+  Widget _button() {
+    return WordAddButton(onTap: controller.submitButton);
   }
 }

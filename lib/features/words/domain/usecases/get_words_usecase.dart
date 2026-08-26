@@ -5,13 +5,13 @@ import 'package:lingo_keep/features/words/domain/entity/word_entity.dart';
 import 'package:lingo_keep/features/words/domain/repository/words_repository.dart';
 import 'package:lingo_keep/features/words/params/words_params.dart';
 
-class GetWordsUseCase implements UseCase<WordEntity, WordsParams> {
+class GetWordsUseCase implements UseCase<List<WordEntity>, WordsParams> {
   final IWordsRepository _repository;
 
   const GetWordsUseCase(this._repository);
 
   @override
-  Future<DataState<WordEntity, MyException>> call(WordsParams params) {
-    return _repository.getData(params: params);
+  Future<DataState<List<WordEntity>, MyException>> call(WordsParams params) {
+    return _repository.getWords(params: params);
   }
 }

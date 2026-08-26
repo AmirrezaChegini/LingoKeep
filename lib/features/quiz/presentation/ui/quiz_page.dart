@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:lingo_keep/core/widgets/gap.dart';
 import 'package:lingo_keep/core/widgets/progress/my_linear_progress.dart';
-import 'package:lingo_keep/features/add/presentation/ui/widgets/add_app_bar.dart';
+import 'package:lingo_keep/features/words/presentation/ui/widgets/word_add_app_bar.dart';
 import 'package:lingo_keep/features/quiz/presentation/controller/quiz_controller.dart';
 import 'package:lingo_keep/features/quiz/presentation/ui/widgets/quiz_answer.dart';
 import 'package:lingo_keep/features/quiz/presentation/ui/widgets/quiz_question.dart';
@@ -13,7 +13,7 @@ class QuizPage extends GetView<QuizController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: const AddAppBar(),
+      appBar: const WordAddAppBar(),
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.all(16),

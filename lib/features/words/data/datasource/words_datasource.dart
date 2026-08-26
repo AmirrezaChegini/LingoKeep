@@ -1,28 +1,68 @@
-import 'package:lingo_keep/core/constants/my_api.dart';
-import 'package:lingo_keep/core/network/http_request.dart';
-import 'package:lingo_keep/core/utils/base_response.dart';
-import 'package:lingo_keep/features/words/data/model/word_model.dart';
+import 'package:hive_ce/hive_ce.dart';
+import 'package:lingo_keep/core/constants/my_constants.dart';
 import 'package:lingo_keep/features/words/domain/entity/word_entity.dart';
 import 'package:lingo_keep/features/words/params/words_params.dart';
 
 abstract class IWordsDatasource {
-  Future<WordEntity> getData({required WordsParams params});
+  Future<List<WordEntity>> getWords({required WordsParams params});
+  Future<WordEntity> addWord({required WordsParams params});
+  Future<WordEntity> editWord({required WordsParams params});
+  Future<String> deleteWord({required WordsParams params});
 }
 
-class WordsDatasourceImpl implements IWordsDatasource {
-  final IHttpRequest _httpRequest;
-
-  const WordsDatasourceImpl(this._httpRequest);
+class WordsDatasourceLocalImpl implements IWordsDatasource {
+  const WordsDatasourceLocalImpl();
 
   @override
-  Future<WordEntity> getData({required WordsParams params}) async {
-    final response = await _httpRequest.get(
-      path: MyApi.baseUrl,
-    );
+  Future<List<WordEntity>> getWords({required WordsParams params}) async {
+    try {
+      final Box<WordEntity> wordBox = Hive.box(MyConstants.wordBox);
+      final List<WordEntity> wordList = wordBox.values
+          .skip((params.page ?? 0) * 50)
+          .take(50)
+          .toList();
+      return wordList;
+    } catch (_) {
+      rethrow;
+    }
+  }
 
-    return BaseResponse.getData<WordEntity>(
-      response?['data'],
-      (json) => WordModel.fromJson(json),
-    );
+  @override
+  Future<WordEntity> addWord({required WordsParams params}) async {
+    try {
+      final Box<WordEntity> wordBox = Hive.box(MyConstants.wordBox);
+      final WordEntity newWord = WordEntity(
+        word: params.word,
+        meaning: params.meaning,
+      );
+      final int id = await wordBox.add(newWord);
+      newWord.id = id;
+      await newWord.save();
+      return newWord;
+    } catch (_) {
+      rethrow;
+    }
+  }
+
+  @override
+  Future<String> deleteWord({required WordsParams params}) async {
+    try {
+      params.wordEntity?.delete();
+      return '';
+    } catch (_){
+      rethrow;
+    }
+  }
+
+  @override
+  Future<WordEntity> editWord({required WordsParams params}) async {
+    try {
+      params.wordEntity?.word = params.word;
+      params.wordEntity?.meaning = params.meaning;
+      await params.wordEntity?.save();
+      return params.wordEntity ?? WordEntity();
+    } catch (_){
+      rethrow;
+    }
   }
 }

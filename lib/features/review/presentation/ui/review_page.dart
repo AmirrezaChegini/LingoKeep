@@ -49,8 +49,7 @@ class ReviewPage extends GetView<ReviewController> {
               onDragEnd: controller.removeLastCard,
               child: WordCard(
                 key: key,
-                word: word.word,
-                meaning: word.meaning,
+                word: WordEntity(),
                 width: 330,
                 height: 350,
                 showShadow: index >= controller.words.length - 5,

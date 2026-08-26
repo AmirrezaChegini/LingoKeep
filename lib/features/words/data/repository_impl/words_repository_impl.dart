@@ -12,9 +12,67 @@ class WordsRepositoryImpl implements IWordsRepository {
   const WordsRepositoryImpl(this._datasource);
 
   @override
-  Future<DataState<WordEntity, MyException>> getData({required WordsParams params}) async {
+  Future<DataState<List<WordEntity>, MyException>> getWords({
+    required WordsParams params,
+  }) async {
     try {
-      final WordEntity response = await _datasource.getData(params: params);
+      final List<WordEntity> response = await _datasource.getWords(
+        params: params,
+      );
+      return DataState.success(response);
+    } on MyException catch (e) {
+      return DataState.error(e);
+    } catch (e) {
+      if (kDebugMode) {
+        rethrow;
+      } else {
+        return DataState.error(MyException(errorMessage: '$e'));
+      }
+    }
+  }
+
+  @override
+  Future<DataState<WordEntity, MyException>> addWord({
+    required WordsParams params,
+  }) async {
+    try {
+      final WordEntity response = await _datasource.addWord(params: params);
+      return DataState.success(response);
+    } on MyException catch (e) {
+      return DataState.error(e);
+    } catch (e) {
+      if (kDebugMode) {
+        rethrow;
+      } else {
+        return DataState.error(MyException(errorMessage: '$e'));
+      }
+    }
+  }
+
+  @override
+  Future<DataState<String, MyException>> deleteWord({
+    required WordsParams params,
+  }) async {
+    try {
+      final String response = await _datasource.deleteWord(params: params);
+      return DataState.success(response);
+    } on MyException catch (e) {
+      return DataState.error(e);
+    } catch (e) {
+      if (kDebugMode) {
+        rethrow;
+      } else {
+        return DataState.error(MyException(errorMessage: '$e'));
+      }
+    }
+  }
+
+  @override
+  Future<DataState<WordEntity, MyException>> editWord({
+    required WordsParams params,
+  }) async {
+    try {
+      final WordEntity response = await _datasource.editWord(params: params);
       return DataState.success(response);
     } on MyException catch (e) {
       return DataState.error(e);
