@@ -6,6 +6,7 @@ import 'package:lingo_keep/common_ui/theme/theme_service.dart';
 import 'package:lingo_keep/core/routers/my_routes.dart';
 import 'package:lingo_keep/core/utils/auth_storage.dart';
 import 'package:lingo_keep/core/utils/local_storage.dart';
+import 'package:lingo_keep/core/utils/my_device.dart';
 import 'package:lingo_keep/init_bindings.dart';
 import 'package:lingo_keep/l10n/app_localizations.dart';
 
@@ -14,6 +15,7 @@ Future<void> main() async {
   await Future.wait([
     LocalStorage.init(),
     initHive(),
+    MyDevice.setPortrait()
   ]);
   AuthStorage.loadData();
   runApp(const MainApp());
