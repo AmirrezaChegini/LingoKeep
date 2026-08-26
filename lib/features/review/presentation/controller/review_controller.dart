@@ -1,55 +1,61 @@
 import 'package:flutter/material.dart';
-import 'package:lingo_keep/core/utils/base_status.dart';
-import 'package:lingo_keep/features/review/domain/entity/review_entity.dart';
-import 'package:lingo_keep/features/review/domain/usecases/get_review_usecase.dart';
 import 'package:get/get.dart';
+import 'package:lingo_keep/core/utils/base_status.dart';
+import 'package:lingo_keep/features/review/domain/usecases/get_shuffle_words_usecase.dart';
 import 'package:lingo_keep/features/review/params/review_params.dart';
 import 'package:lingo_keep/features/words/domain/entity/word_entity.dart';
 
-class ReviewController extends GetxController with StateMixin {
+class ReviewController extends GetxController {
   /// ----- Constructor -----
-  ReviewController(this._getReviewUseCase);
+  ReviewController(this._getShuffleWordsUseCase);
 
   @override
   void onInit() {
     super.onInit();
-    change('', status: RxStatus.success());
+    getWords();
   }
 
   /// ----- UseCases -----
-  final GetReviewUseCase _getReviewUseCase;
+  final GetShuffleWordsUseCase _getShuffleWordsUseCase;
 
   /// ----- Variables -----
-  final ReviewEntity reviewEntity = const ReviewEntity();
-  final ReviewParams reviewParams = ReviewParams();
-  final RxList<WordEntity> words = RxList.generate(20, (index) => WordEntity(
-    id: index
-  ),);
-  final RxInt totalWords = RxInt(4);
+  final RxList<WordEntity> words = RxList.empty();
+  ReviewParams reviewParams = ReviewParams();
   final Map<int, GlobalKey> cardKeys = {};
+  final List<int> _allFetchedIds = [];
 
   /// ------ Controllers ------
 
   /// ------ Statuses ------
-  final Rx<BaseStatus> getReviewStatus = Rx(const BaseInit());
+  final Rx<BaseStatus> getWordsStatus = Rx(const BaseInit());
 
   /// ------ Functions ------
   void removeLastCard() {
     if (words.isNotEmpty) {
       words.removeLast();
+      if (words.length == 1) {
+        getWords();
+      }
     }
   }
 
   /// ------ Api Calls ------
-  Future<void> getReview() async {
-    change('', status: RxStatus.loading());
-    await _getReviewUseCase(reviewParams).then(
+  Future<void> getWords() async {
+    if (words.isEmpty) {
+      getWordsStatus.value = const BaseLoading();
+    }
+    reviewParams.skipIds = _allFetchedIds;
+    await _getShuffleWordsUseCase(reviewParams).then(
       (value) => value.fold(
         (data) {
-          change('', status: RxStatus.success());
+          _allFetchedIds.addAll(
+            data.map((e) => e.id).whereType<int>(),
+          );
+          words.insertAll(0, data);
+          getWordsStatus.value = const BaseComplete('');
         },
         (error) {
-          change('', status: RxStatus.error());
+          getWordsStatus.value = BaseError(error.errorMessage);
         },
       ),
     );

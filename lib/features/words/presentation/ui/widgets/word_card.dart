@@ -13,6 +13,7 @@ class WordCard extends StatelessWidget {
     this.width,
     this.height,
     this.showShadow = true,
+    this.showMoreIcon = true,
     this.onEdit,
     this.onDelete,
   });
@@ -21,6 +22,7 @@ class WordCard extends StatelessWidget {
   final double? width;
   final double? height;
   final bool showShadow;
+  final bool showMoreIcon;
   final void Function({WordEntity? word})? onEdit;
   final void Function({WordEntity? word})? onDelete;
 
@@ -47,7 +49,7 @@ class WordCard extends StatelessWidget {
       child: Stack(
         alignment: Alignment.center,
         children: [
-          if (cardEnum == CardEnum.front)
+          if (cardEnum == CardEnum.front && showMoreIcon)
             PositionedDirectional(
               top: 0,
               end: 0,

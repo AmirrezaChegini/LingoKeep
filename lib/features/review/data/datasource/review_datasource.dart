@@ -1,28 +1,40 @@
-import 'package:lingo_keep/core/constants/my_api.dart';
-import 'package:lingo_keep/core/network/http_request.dart';
-import 'package:lingo_keep/core/utils/base_response.dart';
-import 'package:lingo_keep/features/review/data/model/review_model.dart';
-import 'package:lingo_keep/features/review/domain/entity/review_entity.dart';
+import 'package:hive_ce/hive_ce.dart';
+import 'package:lingo_keep/core/constants/my_constants.dart';
 import 'package:lingo_keep/features/review/params/review_params.dart';
+import 'package:lingo_keep/features/words/domain/entity/word_entity.dart';
 
 abstract class IReviewDatasource {
-  Future<ReviewEntity> getData({required ReviewParams params});
+  Future<List<WordEntity>> getShuffleWords({required ReviewParams params});
 }
 
-class ReviewDatasourceImpl implements IReviewDatasource {
-  final IHttpRequest _httpRequest;
-
-  const ReviewDatasourceImpl(this._httpRequest);
+class ReviewDatasourceLocalImpl implements IReviewDatasource {
+  const ReviewDatasourceLocalImpl();
 
   @override
-  Future<ReviewEntity> getData({required ReviewParams params}) async {
-    final response = await _httpRequest.get(
-      path: MyApi.baseUrl,
-    );
+  Future<List<WordEntity>> getShuffleWords({
+    required ReviewParams params,
+  }) async {
+    try {
+      final Box<WordEntity> wordBox = Hive.box(MyConstants.wordBox);
+      List<dynamic> availableKeys = wordBox.keys.toList();
 
-    return BaseResponse.getData<ReviewEntity>(
-      response?['data'],
-      (json) => ReviewModel.fromJson(json),
-    );
+      if (params.skipIds != null && params.skipIds!.isNotEmpty) {
+        final skipSet = params.skipIds!.toSet();
+        availableKeys = availableKeys
+            .where((key) => !skipSet.contains(key))
+            .toList();
+      }
+
+      availableKeys.shuffle();
+
+      final List<WordEntity> wordList = availableKeys
+          .take(5)
+          .map((key) => wordBox.get(key))
+          .whereType<WordEntity>()
+          .toList();
+      return wordList;
+    } catch (_) {
+      rethrow;
+    }
   }
 }

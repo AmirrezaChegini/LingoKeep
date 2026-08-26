@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:lingo_keep/common_ui/resources/my_text_style.dart';
+import 'package:get/get.dart';
 import 'package:lingo_keep/core/widgets/animation/draggable_card.dart';
 import 'package:lingo_keep/features/review/presentation/controller/review_controller.dart';
-import 'package:get/get.dart';
 import 'package:lingo_keep/features/words/domain/entity/word_entity.dart';
 import 'package:lingo_keep/features/words/presentation/ui/widgets/word_card.dart';
 
@@ -11,48 +10,28 @@ class ReviewPage extends GetView<ReviewController> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: SafeArea(
-        child: SizedBox.expand(
-          child: Stack(
-            alignment: Alignment.center,
-            children: [_title(), _cards()],
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _title() {
-    return Positioned(
-      top: 50,
-      child: Obx(
-        () => Text(
-          '${controller.words.length} / ${controller.totalWords.value}',
-          style: MyTextStyle.semiBold.copyWith(fontSize: 24),
-        ),
-      ),
-    );
+    return Scaffold(body: Center(child: _cards()));
   }
 
   Widget _cards() {
     return Obx(() {
+      final List<WordEntity> words = controller.words;
       return Stack(
         alignment: Alignment.center,
-        children: List.generate(controller.words.length, (index) {
-          final WordEntity word = controller.words[index];
-
+        children: List.generate(words.length, (index) {
+          final WordEntity word = words[index];
           final GlobalKey<State<StatefulWidget>> key = controller.cardKeys
               .putIfAbsent(word.id ?? 0, () => GlobalKey());
-          if (controller.words.isNotEmpty) {
+          if (words.isNotEmpty) {
             return DraggableCard(
               onDragEnd: controller.removeLastCard,
               child: WordCard(
                 key: key,
-                word: WordEntity(),
+                word: word,
                 width: 330,
                 height: 350,
-                showShadow: index >= controller.words.length - 5,
+                showShadow: index >= words.length - 5,
+                showMoreIcon: false,
               ),
             );
           } else {
