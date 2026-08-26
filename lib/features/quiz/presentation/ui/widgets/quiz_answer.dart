@@ -31,25 +31,28 @@ class QuizAnswer extends StatelessWidget {
             blurRadius: 4,
           ),
         ],
-        child: ListTile(
-          minTileHeight: 0,
-          minVerticalPadding: 0,
-          title: Text(answer ?? ''),
-          tileColor: context.answerColor,
-          selected: selected,
-          selectedTileColor: correct ?? false
-              ? context.quizSuccess
-              : context.quizErrorBG,
-          selectedColor: correct ?? false
-              ? context.textMain
-              : context.quizError,
-          titleTextStyle: MyTextStyle.medium.copyWith(fontSize: 16),
-          shape: const RoundedRectangleBorder(
-            borderRadius: BorderRadiusGeometry.all(Radius.circular(12)),
-          ),
-          contentPadding: const EdgeInsets.symmetric(
-            horizontal: 24,
-            vertical: 16,
+        child: Material(
+          type: MaterialType.transparency,
+          child: ListTile(
+            minTileHeight: 0,
+            minVerticalPadding: 0,
+            title: Text(answer ?? ''),
+            tileColor: context.answerColor,
+            selected: selected,
+            selectedTileColor: correct ?? false
+                ? context.quizSuccess
+                : context.quizErrorBG,
+            selectedColor: correct ?? false
+                ? context.textMain
+                : context.quizError,
+            titleTextStyle: MyTextStyle.medium.copyWith(fontSize: 16),
+            shape: const RoundedRectangleBorder(
+              borderRadius: BorderRadiusGeometry.all(Radius.circular(12)),
+            ),
+            contentPadding: const EdgeInsets.symmetric(
+              horizontal: 24,
+              vertical: 16,
+            ),
           ),
         ),
       ),
