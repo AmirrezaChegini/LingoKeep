@@ -30,7 +30,7 @@ class MainApp extends StatelessWidget {
       theme: MyTheme.light,
       darkTheme: MyTheme.dark,
       themeMode: ThemeService.getTheme(),
-      locale: const Locale('en', 'US'),
+      locale: const Locale('fa', 'IR'),
       fallbackLocale: const Locale('en', 'US'),
       supportedLocales: const [
         Locale('en', 'US'),

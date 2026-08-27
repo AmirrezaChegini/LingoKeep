@@ -6,6 +6,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:intl/intl.dart' as intl;
 
 import 'app_localizations_en.dart';
+import 'app_localizations_fa.dart';
 
 // ignore_for_file: type=lint
 
@@ -92,7 +93,10 @@ abstract class AppLocalizations {
       ];
 
   /// A list of this localizations delegate's supported locales.
-  static const List<Locale> supportedLocales = <Locale>[Locale('en')];
+  static const List<Locale> supportedLocales = <Locale>[
+    Locale('en'),
+    Locale('fa'),
+  ];
 
   /// No description provided for @words.
   ///
@@ -123,6 +127,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Back'**
   String get back;
+
+  /// No description provided for @backk.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get backk;
 
   /// No description provided for @my_words.
   ///
@@ -219,6 +229,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You need to save at least 20 words.'**
   String get create_quiz_error;
+
+  /// No description provided for @search.
+  ///
+  /// In en, this message translates to:
+  /// **'Search'**
+  String get search;
+
+  /// No description provided for @deleted_successfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted Successfully'**
+  String get deleted_successfully;
+
+  /// No description provided for @edited_successfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Edited Successfully'**
+  String get edited_successfully;
+
+  /// No description provided for @fa.
+  ///
+  /// In en, this message translates to:
+  /// **'Fa'**
+  String get fa;
+
+  /// No description provided for @en.
+  ///
+  /// In en, this message translates to:
+  /// **'En'**
+  String get en;
 }
 
 class _AppLocalizationsDelegate
@@ -232,7 +272,7 @@ class _AppLocalizationsDelegate
 
   @override
   bool isSupported(Locale locale) =>
-      <String>['en'].contains(locale.languageCode);
+      <String>['en', 'fa'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;
@@ -243,6 +283,8 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
   switch (locale.languageCode) {
     case 'en':
       return AppLocalizationsEn();
+    case 'fa':
+      return AppLocalizationsFa();
   }
 
   throw FlutterError(

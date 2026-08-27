@@ -164,7 +164,7 @@ class WordsController extends GetxController {
         (data) {
           words.remove(word);
           showMySnackBar(
-            title: '${word?.word ?? ''} Deleted Successfully',
+            title: '${word?.word ?? ''} ${Get.context!.translate.deleted_successfully}',
             error: false,
           );
         },
@@ -189,7 +189,7 @@ class WordsController extends GetxController {
           meaningController.clear();
           Get.back();
           showMySnackBar(
-            title: '${data.word} Edited Successfully',
+            title: '${data.word} ${Get.context!.translate.edited_successfully}',
             error: false,
           );
         },

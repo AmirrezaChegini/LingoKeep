@@ -5,6 +5,7 @@
   "quiz": "Quiz",
   "front": "Front",
   "back": "Back",
+  "backk": "Back",
   "my_words": "My Words",
   "word": "Word",
   "meaning": "Meaning",
@@ -20,5 +21,10 @@
   "please_fill_all_fields": "Please fill all fields.",
   "edit": "Edit",
   "delete": "Delete",
-  "create_quiz_error": "You need to save at least 20 words."
+  "create_quiz_error": "You need to save at least 20 words.",
+  "search": "Search",
+  "deleted_successfully": "Deleted Successfully",
+  "edited_successfully": "Edited Successfully",
+  "fa": "Fa",
+  "en": "En"
 }

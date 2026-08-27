@@ -3,6 +3,7 @@ import 'package:lingo_keep/common_ui/resources/my_colors.dart';
 import 'package:lingo_keep/common_ui/resources/my_text_style.dart';
 import 'package:lingo_keep/common_ui/theme/my_theme.dart';
 import 'package:lingo_keep/core/utils/screen_size.dart';
+import 'package:lingo_keep/core/utils/string_ext.dart';
 
 class MyLinearProgress extends StatelessWidget {
   const MyLinearProgress({super.key, this.maxValue, this.currentValue});
@@ -17,7 +18,7 @@ class MyLinearProgress extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.end,
       children: [
         Text(
-          '${(currentValue ?? -1) + 1}/${maxValue ?? 0}',
+          '${(currentValue ?? -1) + 1}/${maxValue ?? 0}'.toPersianDigit,
           style: MyTextStyle.medium.copyWith(fontSize: 14),
         ),
         Container(

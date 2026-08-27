@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:lingo_keep/common_ui/resources/my_colors.dart';
 import 'package:lingo_keep/common_ui/resources/my_text_style.dart';
 import 'package:lingo_keep/common_ui/theme/my_theme.dart';
+import 'package:lingo_keep/core/utils/my_localization.dart';
 
 class SearchTextField extends StatelessWidget {
   const new({super.key, this.controller});
@@ -38,7 +39,7 @@ class SearchTextField extends StatelessWidget {
             fontSize: 16,
           ),
           hintFadeDuration: const Duration(milliseconds: 300),
-          hintText: 'Search...',
+          hintText: context.translate.search,
           border: const OutlineInputBorder(
             borderRadius: BorderRadius.all(Radius.circular(24)),
             borderSide: BorderSide.none,

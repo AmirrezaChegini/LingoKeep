@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:lingo_keep/common_ui/resources/my_text_style.dart';
 import 'package:lingo_keep/common_ui/theme/my_theme.dart';
+import 'package:lingo_keep/core/utils/string_ext.dart';
 import 'package:lingo_keep/core/widgets/animation/press_animation.dart';
 import 'package:lingo_keep/core/widgets/shadows/inner_shadow.dart';
 
@@ -46,7 +47,7 @@ class _QuizAnswerState extends State<QuizAnswer> {
           child: ListTile(
             minTileHeight: 0,
             minVerticalPadding: 0,
-            title: Text(widget.answer ?? ''),
+            title: Text(widget.answer.toPersianDigit),
             tileColor: context.answerColor,
             selected: selected,
             selectedTileColor: widget.answer == widget.correctAnswer

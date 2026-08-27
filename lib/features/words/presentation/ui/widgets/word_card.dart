@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:lingo_keep/common_ui/resources/my_text_style.dart';
+import 'package:lingo_keep/core/utils/string_ext.dart';
 import 'package:lingo_keep/core/widgets/animation/flip_animation.dart';
 import 'package:lingo_keep/core/widgets/pop_up_menu/enums/pop_up_enum.dart';
 import 'package:lingo_keep/core/widgets/pop_up_menu/my_pop_up_menu.dart';
@@ -68,7 +69,7 @@ class WordCard extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.all(12),
             child: Text(
-              title,
+              title.toPersianDigit,
               maxLines: 5,
               style: MyTextStyle.semiBold.copyWith(
                 fontSize: 18,

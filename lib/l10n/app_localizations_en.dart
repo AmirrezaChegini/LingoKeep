@@ -25,6 +25,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get back => 'Back';
 
   @override
+  String get backk => 'Back';
+
+  @override
   String get my_words => 'My Words';
 
   @override
@@ -73,4 +76,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get create_quiz_error => 'You need to save at least 20 words.';
+
+  @override
+  String get search => 'Search';
+
+  @override
+  String get deleted_successfully => 'Deleted Successfully';
+
+  @override
+  String get edited_successfully => 'Edited Successfully';
+
+  @override
+  String get fa => 'Fa';
+
+  @override
+  String get en => 'En';
 }

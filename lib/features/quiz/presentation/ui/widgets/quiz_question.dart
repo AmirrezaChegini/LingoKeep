@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:lingo_keep/common_ui/resources/my_text_style.dart';
 import 'package:lingo_keep/common_ui/theme/my_theme.dart';
 import 'package:lingo_keep/core/utils/screen_size.dart';
+import 'package:lingo_keep/core/utils/string_ext.dart';
 
 class QuizQuestion extends StatelessWidget {
   const QuizQuestion({super.key, this.question});
@@ -21,7 +22,7 @@ class QuizQuestion extends StatelessWidget {
         border: Border.all(width: 1, color: context.white),
       ),
       child: Text(
-        question ?? '',
+        question.toPersianDigit,
         maxLines: 5,
         textAlign: TextAlign.center,
         style: MyTextStyle.semiBold.copyWith(fontSize: 24),

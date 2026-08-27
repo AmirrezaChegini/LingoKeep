@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:lingo_keep/common_ui/resources/my_text_style.dart';
 import 'package:lingo_keep/common_ui/theme/my_theme.dart';
 import 'package:lingo_keep/core/utils/my_localization.dart';
@@ -21,6 +22,23 @@ class WordAppbar extends StatelessWidget implements PreferredSizeWidget {
           fontSize: 32,
         ),
       ),
+      actions: [
+        IconButton(
+          onPressed: () {
+            if (Get.locale == const Locale('en', 'US')) {
+              Get.updateLocale(const Locale('fa', 'IR'));
+            } else {
+              Get.updateLocale(const Locale('en', 'US'));
+            }
+          },
+          icon: Text(
+            Get.locale == const Locale('en', 'US')
+                ? context.translate.fa
+                : context.translate.en,
+            style: MyTextStyle.bold.copyWith(color: context.searchBoxColor),
+          ),
+        ),
+      ],
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(bottom: Radius.circular(24)),
       ),
