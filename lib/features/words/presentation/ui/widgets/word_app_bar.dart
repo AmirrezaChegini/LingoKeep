@@ -15,27 +15,34 @@ class WordAppbar extends StatelessWidget implements PreferredSizeWidget {
     return AppBar(
       backgroundColor: context.primaryColor,
       centerTitle: false,
-      title: Text(
-        context.translate.my_words,
-        style: MyTextStyle.medium.copyWith(
-          color: context.searchBoxColor,
-          fontSize: 32,
+      title: Padding(
+        padding: const EdgeInsets.only(top: 16),
+        child: Text(
+          context.translate.my_words,
+          style: MyTextStyle.medium.copyWith(
+            color: context.searchBoxColor,
+            fontSize: 32,
+          ),
         ),
       ),
       actions: [
-        IconButton(
-          onPressed: () {
-            if (Get.locale == const Locale('en', 'US')) {
-              Get.updateLocale(const Locale('fa', 'IR'));
-            } else {
-              Get.updateLocale(const Locale('en', 'US'));
-            }
-          },
-          icon: Text(
-            Get.locale == const Locale('en', 'US')
-                ? context.translate.fa
-                : context.translate.en,
-            style: MyTextStyle.bold.copyWith(color: context.searchBoxColor),
+        Padding(
+          padding: const EdgeInsets.only(top: 16),
+          child: IconButton(
+            onPressed: () {
+              if (Get.locale == const Locale('en', 'US')) {
+                Get.updateLocale(const Locale('fa', 'IR'));
+              } else {
+                Get.updateLocale(const Locale('en', 'US'));
+              }
+            },
+            color: context.searchBoxColor,
+            icon: Text(
+              Get.locale == const Locale('en', 'US')
+                  ? context.translate.fa
+                  : context.translate.en,
+              style: MyTextStyle.bold.copyWith(color: context.searchBoxColor),
+            ),
           ),
         ),
       ],
@@ -50,5 +57,5 @@ class WordAppbar extends StatelessWidget implements PreferredSizeWidget {
   }
 
   @override
-  Size get preferredSize => const Size.fromHeight(2 * kToolbarHeight);
+  Size get preferredSize => const Size.fromHeight(2.5 * kToolbarHeight);
 }
