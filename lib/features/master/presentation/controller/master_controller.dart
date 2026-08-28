@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:lingo_keep/core/routers/my_routes.dart';
 import 'package:lingo_keep/core/utils/base_status.dart';
 import 'package:lingo_keep/core/utils/my_localization.dart';
 import 'package:lingo_keep/features/master/domain/entity/bottom_nav_entity.dart';
 import 'package:lingo_keep/features/master/domain/entity/master_entity.dart';
 import 'package:lingo_keep/features/master/domain/usecases/get_master_usecase.dart';
-import 'package:get/get.dart';
 import 'package:lingo_keep/features/master/params/master_params.dart';
 
 class MasterController extends GetxController with StateMixin {
@@ -24,7 +24,7 @@ class MasterController extends GetxController with StateMixin {
   /// ----- Variables -----
   MasterEntity masterEntity = const MasterEntity();
   final RxInt selectedIndex = RxInt(0);
-  final List<BottomNavEntity> items = [
+  List<BottomNavEntity> get items => [
     BottomNavEntity(
       title: Get.context!.translate.words,
       icon: Icons.assignment_outlined,

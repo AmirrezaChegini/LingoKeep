@@ -6,6 +6,7 @@ import 'package:lingo_keep/common_ui/theme/theme_service.dart';
 import 'package:lingo_keep/core/routers/my_routes.dart';
 import 'package:lingo_keep/core/utils/auth_storage.dart';
 import 'package:lingo_keep/core/utils/local_storage.dart';
+import 'package:lingo_keep/core/utils/locale_controller.dart';
 import 'package:lingo_keep/core/utils/my_device.dart';
 import 'package:lingo_keep/init_bindings.dart';
 import 'package:lingo_keep/l10n/app_localizations.dart';
@@ -30,7 +31,7 @@ class MainApp extends StatelessWidget {
       theme: MyTheme.light,
       darkTheme: MyTheme.dark,
       themeMode: ThemeService.getTheme(),
-      locale: const Locale('fa', 'IR'),
+      locale: LocaleController.getLocale(),
       fallbackLocale: const Locale('en', 'US'),
       supportedLocales: const [
         Locale('en', 'US'),

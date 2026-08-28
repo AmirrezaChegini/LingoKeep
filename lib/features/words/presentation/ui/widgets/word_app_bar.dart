@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:lingo_keep/common_ui/resources/my_text_style.dart';
 import 'package:lingo_keep/common_ui/theme/my_theme.dart';
 import 'package:lingo_keep/core/utils/my_localization.dart';
+import 'package:lingo_keep/core/utils/locale_controller.dart';
 import 'package:lingo_keep/core/widgets/text_field/search_text_field.dart';
 
 class WordAppbar extends StatelessWidget implements PreferredSizeWidget {
@@ -31,9 +32,9 @@ class WordAppbar extends StatelessWidget implements PreferredSizeWidget {
           child: IconButton(
             onPressed: () {
               if (Get.locale == const Locale('en', 'US')) {
-                Get.updateLocale(const Locale('fa', 'IR'));
+                LocaleController.updateLocale(const Locale('fa', 'IR'));
               } else {
-                Get.updateLocale(const Locale('en', 'US'));
+                LocaleController.updateLocale(const Locale('en', 'US'));
               }
             },
             color: context.searchBoxColor,

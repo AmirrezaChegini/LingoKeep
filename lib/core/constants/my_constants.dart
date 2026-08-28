@@ -6,6 +6,7 @@ class MyConstants {
   /// Shared Preferences Keys
   static const String token = 'TOKEN';
   static const String theme = 'THEME';
+  static const String locale = 'LOCALE';
 
   /// Other key
   static const String wordBox = 'WORD_BOX';
